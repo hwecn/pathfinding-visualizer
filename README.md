@@ -2,54 +2,37 @@
 
 **An interactive web app that shows, step by step, how A\*, Dijkstra's algorithm, breadth-first search and depth-first search find their way through a maze.**
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-19_passing-2ea44f)
-![Status](https://img.shields.io/badge/status-live-38bdf8)
-
-### ▶️ [Try the live demo](https://hwecn.github.io/pathfinding-visualizer/)
+[Try the live demo](https://hwecn.github.io/pathfinding-visualizer/)
 
 ![Animated demo: a maze is generated, then A* finds the shortest path](demo.gif)
 *A maze is generated, A\* explores it (blue), and the shortest path is traced in yellow.*
-
-## Table of Contents
-- [Overview](#overview)
-- [Features](#features)
-- [Video Walkthrough](#video-walkthrough)
-- [How It Works](#how-it-works)
-- [Comparing the Algorithms](#comparing-the-algorithms)
-- [How to Use](#how-to-use)
-- [Development Process & Challenges](#development-process--challenges)
-- [Reflections](#reflections)
-- [Next Steps](#next-steps)
 
 ---
 
 ## Overview
 
-Every time a GPS app finds you a route or a video game character walks around a wall, a **pathfinding algorithm** is doing the work. These algorithms are usually invisible, so I built a tool that makes them visible.
+When your GPS calculates a path or a character moves around a wall in a video game, behind the scenes a pathfinding algorithm is at work. Pathfinding algorithms are often hidden from view. I created a visualization of these algorithms.
 
-You draw walls on a grid (or generate a random maze), pick an algorithm, and watch it search, cell by cell, until it reaches the target. Then it traces the shortest route it found.
+I allow the user to create walls (or a random maze) on a grid. Once the user selects an algorithm, the algorithm will search the maze cell by cell until the destination is reached. Afterwards the algorithm will return the shortest path to the destination.
 
-In short:
-- **Draw** walls and "weights" (cells that cost more to cross, like mud or traffic).
-- **Pick** one of four classic search algorithms.
-- **Watch** the search spread across the grid in real time.
-- **Compare** how many cells each algorithm had to explore to find its answer.
+Here is a brief overview:
 
+- Create walls and weights (cells with a higher cost to traverse such as traffic or mud)
+- Select one of four search algorithms
+- Watch the search as it unfolds across the grid in real time
+- Compare the number of cells traversed by each algorithm to reach a solution
 ---
 
 ## Features
-- **4 algorithms:** A\* Search, Dijkstra's algorithm, breadth-first search (BFS), depth-first search (DFS)
-- **Maze generator** using recursive division
-- **Walls and weights:** click and drag to draw them; weights cost 5 to cross instead of 1
-- **Live stats:** cells explored, path length, path cost, compute time
-- **Instant updates:** after a run, drag the start or target and the path redraws in real time
-- **Adjustable speed** (fast, medium, slow)
-- **Works on phones and tablets** (touch drawing supported)
-- **19 automated tests** for the algorithms
-- **No frameworks or libraries:** plain HTML, CSS and JavaScript
+- 4 search algorithms available: breadth-first search (BFS), depth-first search (DFS), Dijkstra's algorithm, and A\* Search
+- Recursive division maze generation
+- Walls and weights can be created by clicking and dragging. Weights have a cost of 5 rather than 1 to cross.
+- Real time information displayed including number of cells searched, cost of solution, length of solution, and amount of time required to reach solution
+- Start/end points can be dragged after a search and the solution will update in real time
+- Search speed can be set to slow, medium, or fast
+- Can be used on tablets and phones since walls and weights can be created by touch
+- 19 automated tests are implemented for each search algorithm
+- No external libraries or frameworks used. Pure HTML/CSS/JavaScript
 
 ---
 
@@ -139,21 +122,7 @@ The tests check that every algorithm finds a valid path, that BFS, Dijkstra's al
 - **Thin dark lines across the grid.** Rows sometimes rendered with a sliver of the dark page background showing between them. **Fix:** giving the grid container the same color as the cell borders hides the gap.
 - **Speed.** BFS uses a moving "head" index instead of `array.shift()`, which re-indexes the whole array every time and gets slow on large queues.
 
-<!-- ✏️ Add one challenge in your own words, e.g. something that confused you while reading or modifying the code. -->
-
 ---
 
-## Reflections
+Let me know what you think. I would particularly appreciate input from other Vietnamese speakers and language learners. You can email me at **huynguyen1738@gmail.com** or on [LinkedIn](https://www.linkedin.com/in/huy-nguyen-bb9632255).
 
-The most interesting tradeoff was **A\* versus Dijkstra's algorithm**. A\* is dramatically faster when you know where the target is, but it depends on a good heuristic. If the estimate ever overshot the real cost, A\* could return a path that isn't the shortest. Manhattan distance works here because you can only move in four directions and every step costs at least 1.
-
-I also learned the value of keeping logic and display separate. Because `algorithms.js` doesn't touch the page, I could test it with Node.js in milliseconds instead of clicking around in a browser every time I changed something.
-
----
-
-## Next Steps
-- Diagonal movement (with Euclidean distance as the heuristic)
-- Side-by-side mode that runs two algorithms at once on the same grid
-- More maze types (randomized depth-first search, Prim's algorithm)
-
-Thanks for reading! Feedback and ideas are welcome. Open an issue or reach me at **YOUR-EMAIL@example.com** or on [LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN).
