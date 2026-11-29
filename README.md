@@ -10,7 +10,7 @@
 
 ### ▶️ [Try the live demo](https://hwecn.github.io/pathfinding-visualizer/)
 
-![Animated demo: a maze is generated, then A* finds the shortest path](images/demo.gif)
+![Animated demo: a maze is generated, then A* finds the shortest path](demo.gif)
 *A maze is generated, A\* explores it (blue), and the shortest path is traced in yellow.*
 
 ## Table of Contents
@@ -78,7 +78,7 @@ The grid is a **graph**: each cell is a point, connected to its neighbors above,
 - **A hand-built min-heap (priority queue).** JavaScript has no built-in priority queue, so I wrote one. It returns the cheapest cell in O(log n) time instead of scanning every cell.
 - **Dijkstra and A\* share one engine.** The only difference is the priority: A\* adds the **Manhattan distance** (the number of up/down/left/right steps to the target). Because that estimate never overshoots the real cost, A\* still guarantees the shortest path.
 
-![Dijkstra's algorithm routing around weights](images/weights-dijkstra.png)
+![Dijkstra's algorithm routing around weights](weights-dijkstra.png)
 *Dijkstra's algorithm takes a slightly longer route (26 steps) around the purple weights rather than paying 5 per weighted cell to go straight through.*
 
 ---
@@ -94,7 +94,7 @@ On an empty grid with the same start and target:
 
 Both found the same 26-step shortest path, but **A\* explored about 27 times fewer cells** because its heuristic pointed it straight at the target. Dijkstra's algorithm searches evenly in all directions because it has no idea where the target is.
 
-![Dijkstra's algorithm exploring an open grid](images/dijkstra-open.png)
+![Dijkstra's algorithm exploring an open grid](dijkstra-open.png)
 *Dijkstra's algorithm explores everything within 26 steps of the start before reaching the target.*
 
 ---
