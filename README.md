@@ -59,14 +59,16 @@ Main implementation concerns:
 Dijkstra's algorithm does a longer route around the purple weighted cells instead of incurring a cost of 5 for each weighted cell to traverse directly through the weighted cell. This route has 26 steps.
 ---
 
-## Comparing the Algorithms
+## Algorithm Comparison
 
-On an empty grid with the same start and target:
+Same start and goal on an empty grid:
 
-| | Cells explored | Path length |
-|---|---|---|
-| Dijkstra's algorithm | 728 | 26 |
-| A\* Search | 27 | 26 |
+Dijkstra's algorithm explored 728 cells and produced a path of length 26.\
+A\* Search explored 27 cells and produced a path of length 26.
+
+Both algorithms found the optimal (shortest) path of length 26. However, A\* used approximately 27 fewer cell explorations than Dijkstra's algorithm. This is due to the use of a heuristic in A\*, which allows it to head directly towards the goal. Dijkstra's algorithm explores outwardly from the start in all directions since it does not know the location of the goal.
+
+Dijkstra's algorithm explores up to 26 steps from the start before arriving at the goal.
 
 Both found the same 26-step shortest path, but **A\* explored about 27 times fewer cells** because its heuristic pointed it straight at the target. Dijkstra's algorithm searches evenly in all directions because it has no idea where the target is.
 
@@ -77,12 +79,12 @@ Both found the same 26-step shortest path, but **A\* explored about 27 times few
 
 ## How to Use
 
-**Online:** open the **[live demo](https://hwecn.github.io/pathfinding-visualizer/)**.
+**Online:** Use the **[live demo](https://hwecn.github.io/pathfinding-visualizer/)**.
 
-1. **Draw walls:** click and drag on the grid. Click a wall to erase it.
-2. **Add weights:** switch **Draw** to *Weights*, then drag.
-3. **Move the start or target:** drag the green ▶ or red ◎.
-4. **Generate a maze** (optional), choose an algorithm, and press **Visualize**.
+1. Click and drag to draw walls on the grid. To delete a wall, simply click the wall.
+2. To add weights, change the Draw mode to Weights and then click and drag.
+3. Drag the green ▶ to change the start position or the red ◎ to change the goal position.
+4. (Optional) Generate a maze, select an algorithm and click Visualize.
 
 **Run it locally:**
 ```bash
@@ -99,21 +101,20 @@ The tests check that every algorithm finds a valid path, that BFS, Dijkstra's al
 
 ---
 
-## Development Process & Challenges
+Development and Difficulties
 
-| Stage | Work |
-|---|---|
-| **1. Algorithms** | Wrote BFS, DFS, the min-heap, and the shared Dijkstra/A\* engine, with tests for each |
-| **2. Grid & drawing** | Built the grid, mouse/touch drawing, and drag-and-drop start and target |
-| **3. Animation** | Animated exploration and path tracing at adjustable speeds |
-| **4. Mazes & polish** | Added recursive-division mazes, live stats, instant updates, and mobile layout |
+1. Algorithms - Implemented DFS, BFS, Dijkstra/A\* and a min-heap as well as tests for all of them
+2. Grid and drawing - Implemented the grid, touch/mouse drawing, and drag and drop of start and end points
+3. Animation - Implemented animation of searches and path finding at various speeds
+4. Mazes and finishing - Implemented recursive division mazes, live info, instant updates and mobile interface
 
-**Challenges and decisions:**
-- **Guaranteeing every maze is solvable.** Recursive division places walls on even rows and columns and leaves gaps on odd ones. If the grid had even dimensions, a wall could land on the border and seal off a section. **Solution:** the grid is always built with odd dimensions, and the start and target sit on odd coordinates. A test generates 50 random mazes and checks that every one is solvable.
-- **Making weights actually matter.** My first weights demo didn't show anything: the weights covered the entire height of the grid, so the algorithm had no choice but to go through them. With a smaller patch, Dijkstra's algorithm correctly took a 26-cost detour instead of a 28-cost straight line.
-- **Phones.** On a 390px-wide screen the grid overflowed off the side. **Fix:** smaller cells on narrow screens and a lower minimum column count, plus `touch-action: none` so dragging on a touchscreen draws instead of scrolling.
-- **Thin dark lines across the grid.** Rows sometimes rendered with a sliver of the dark page background showing between them. **Fix:** giving the grid container the same color as the cell borders hides the gap.
-- **Speed.** BFS uses a moving "head" index instead of `array.shift()`, which re-indexes the whole array every time and gets slow on large queues.
+Difficulties and choices made:
+
+- All mazes must be solvable. In recursive division mazes, even row and column walls are placed and odd row and column gaps are left. If the grid size is even then a wall can be placed on the edge and a region can become isolated. To prevent this a odd sized grid is always used. The start and end are always placed on odd positions. A test creates 50 random mazes and verifies that all of them are solvable.
+- Weights doing something. In my first implementation of weights, they filled the entire height of the grid and so the path finding algorithms had to travel through them. In the smaller update Dijkstra made use of the weights and took a path that cost 26 rather than 28 along a direct route.
+- Mobile devices. If the window size was 390px then the grid would spill off the edge of the screen. To address this smaller cell sizes on smaller screens were used. Additionally there was a minimum number of columns and `touch-action: none` was used so touching on a mobile device would draw rather than scroll.
+- Thin dark lines through grid. Occasionally there would be a thin amount of the dark background appearing between grid lines. This was fixed by setting the color of the grid container to match the color of the grid cells.
+- Speed. For BFS implementation rather than using array.shift() which requires re-indexing of the array each time, a head index is used which is more efficient for larger arrays.
 
 ---
 
