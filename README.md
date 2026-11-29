@@ -46,24 +46,17 @@ Here is a brief overview:
 ---
 
 ## How It Works
+The maze is a graph. Every cell is a node, linked to the cells on either side (up, down, left and right). A wall is a cell that cannot be traversed. The various pathfinding algorithms all work on this graph in different ways:
 
-The grid is a **graph**: each cell is a point, connected to its neighbors above, below, left and right. Walls are cells you can't enter. Each algorithm explores that graph differently:
+Search AlgorithmHow the algorithm worksDoes it find the shortest path?Does it use weights? Breadth First Search Moves out from the start in circular layers using a queue (first in, first out)✅ Yes❌ No Depth First Search Moves in one direction then backtracks using a stack (last in, first out)❌ No❌ No Dijkstra's Algorithm Always searches for the cheapest unvisited cell next using a priority queue ✅ Yes✅ Yes A\* Search Similar to Dijkstra but also has an estimate of the remaining distance (called a heuristic) so moves towards the goal ✅ Yes✅ Yes
 
-| Algorithm | How it searches | Shortest path? | Uses weights? |
-|---|---|---|---|
-| **Breadth-First Search** | Spreads out in rings using a **queue** (first in, first out) | ✅ Yes | ❌ No |
-| **Depth-First Search** | Charges down one direction using a **stack** (last in, first out), then backtracks | ❌ No | ❌ No |
-| **Dijkstra's Algorithm** | Always explores the cheapest unexplored cell next, using a **priority queue** | ✅ Yes | ✅ Yes |
-| **A\* Search** | Like Dijkstra, but adds an estimate of the remaining distance (a **heuristic**), so it heads toward the target | ✅ Yes | ✅ Yes |
+Main implementation concerns:
 
-**Key design decisions:**
-- **The algorithms are separate from the drawing code.** `algorithms.js` just returns two lists: the cells explored in order, and the final path. `app.js` animates them. That keeps the algorithms easy to read and easy to test without a browser.
-- **A hand-built min-heap (priority queue).** JavaScript has no built-in priority queue, so I wrote one. It returns the cheapest cell in O(log n) time instead of scanning every cell.
-- **Dijkstra and A\* share one engine.** The only difference is the priority: A\* adds the **Manhattan distance** (the number of up/down/left/right steps to the target). Because that estimate never overshoots the real cost, A\* still guarantees the shortest path.
+- The actual pathfinding algorithms are decoupled from the drawing code. The algorithms in algorithms.js return two arrays: an array of visited cells in the order they were visited and an array of the path. The drawing code in app.js animates these results. This makes the algorithms much more readable and testable (without a browser).
+- I implemented a hand-coded min-heap (priority queue). JavaScript does not include a priority queue so I wrote my own. This implementation allows the most expensive cell to be pulled from the priority queue in O(log n) time instead of O(n) by having to examine every cell.
+- Both Dijkstra's and A\* use the same underlying algorithm. The difference is in the priority. For A\* I use the Manhattan distance to the goal (the number of left/right/up/down steps required to reach the goal). This is an acceptable estimate for use in A\* because it will never over-estimate the actual distance. This still produces the shortest path.
 
-![Dijkstra's algorithm routing around weights](weights-dijkstra.png)
-*Dijkstra's algorithm takes a slightly longer route (26 steps) around the purple weights rather than paying 5 per weighted cell to go straight through.*
-
+Dijkstra's algorithm does a longer route around the purple weighted cells instead of incurring a cost of 5 for each weighted cell to traverse directly through the weighted cell. This route has 26 steps.
 ---
 
 ## Comparing the Algorithms
