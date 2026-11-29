@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pathfinding Visualizer | Huy Nguyen</title>
+  <meta name="description" content="Watch A*, Dijkstra's algorithm, BFS and DFS find a path through a grid, step by step.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="title">
+      <h1>Pathfinding Visualizer</h1>
+      <p>Draw walls, then watch an algorithm search for the shortest path.</p>
+    </div>
+    <div class="controls">
+      <label>
+        Algorithm
+        <select id="algorithm">
+          <option value="astar">A* Search</option>
+          <option value="dijkstra">Dijkstra's Algorithm</option>
+          <option value="bfs">Breadth-First Search</option>
+          <option value="dfs">Depth-First Search</option>
+        </select>
+      </label>
+      <label>
+        Speed
+        <select id="speed">
+          <option value="fast">Fast</option>
+          <option value="medium" selected>Medium</option>
+          <option value="slow">Slow</option>
+        </select>
+      </label>
+      <label>
+        Draw
+        <select id="drawMode">
+          <option value="wall">Walls</option>
+          <option value="weight">Weights (cost 5)</option>
+        </select>
+      </label>
+      <button id="visualize" class="primary">Visualize</button>
+      <button id="maze">Generate Maze</button>
+      <button id="clearPath">Clear Path</button>
+      <button id="clearBoard">Clear Board</button>
+    </div>
+  </header>
+
+  <section class="info">
+    <ul class="legend">
+      <li><span class="swatch start"></span>Start</li>
+      <li><span class="swatch end"></span>Target</li>
+      <li><span class="swatch wall"></span>Wall</li>
+      <li><span class="swatch weight"></span>Weight</li>
+      <li><span class="swatch visited"></span>Explored</li>
+      <li><span class="swatch path"></span>Shortest path</li>
+    </ul>
+    <p id="description" class="description"></p>
+    <div class="stats">
+      <div><span id="statVisited">0</span>cells explored</div>
+      <div><span id="statLength">0</span>path length</div>
+      <div><span id="statCost">0</span>path cost</div>
+      <div><span id="statTime">0</span>ms to compute</div>
+    </div>
+  </section>
+
+  <main>
+    <div id="grid" aria-label="Pathfinding grid"></div>
+  </main>
+
+  <footer>
+    Tip: drag the start or target after a run to see the path update instantly. ·
+    Built by <a href="https://github.com/hwecn">Huy Nguyen</a>
+  </footer>
+
+  <script src="algorithms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
