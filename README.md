@@ -36,11 +36,6 @@ Here is a brief overview:
 
 ---
 
-## Video Walkthrough
-
-<!-- Replace with your YouTube link: [![Watch the demo](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=VIDEO_ID) -->
-[VIDEO GOES HERE]
-
 
 ---
 
